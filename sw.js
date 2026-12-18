@@ -1,5 +1,5 @@
 // 게임 전체를 기기에 저장해 두고 인터넷 없이도 열리게 한다
-const PRE='ijun-korean-',C=PRE+'19e92c796d',F=["gowun.woff", "icon-192.png", "icon-512.png", "icon-apple.png", "icon-maskable.png", "index.html", "jua.woff", "manifest.json", "voice.mp3"];
+const PRE='ijun-korean-',C=PRE+'3ffaf77c5b',F=["gowun.woff", "icon-192.png", "icon-512.png", "icon-apple.png", "icon-maskable.png", "index.html", "jua.woff", "manifest.json", "voice.mp3"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./',...F].map(u=>new Request(u,{cache:'reload'})))))});
 // 같은 주소에 사는 다른 앱(영어)의 저장분은 건드리지 않는다
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(PRE)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
